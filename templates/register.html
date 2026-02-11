@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Mental Health AI</title>
+    <style>
+        /* Consistent Background across all pages */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #4b0082 0%, #800080 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Glassmorphism Card */
+        .register-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        h2 { 
+            margin-bottom: 10px; 
+            letter-spacing: 1px; 
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        /* Input Styling */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+        input:focus {
+            border-color: #FFD700; /* Gold Focus */
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Button Styling */
+        .button {
+            width: 100%;
+            padding: 12px;
+            background: #FFD700; /* Gold */
+            color: #4b0082; /* Purple Text */
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer Links */
+        .footer-text { 
+            margin-top: 25px; 
+            font-size: 14px; 
+        }
+
+        .footer-text a { 
+            color: #FFD700; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+
+        .footer-text a:hover { 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join our AI monitoring community</p>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Choose Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <button class="button" type="submit">Register</button>
+        </form>
+
+        <p class="footer-text">Already have an account? <a href="/login">Login</a></p>
+    </div>
+
+</body>
+</html>

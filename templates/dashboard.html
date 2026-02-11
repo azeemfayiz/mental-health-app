@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mental Health AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #4b0082 0%, #800080 100%);
+            margin: 0;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 { text-align: center; margin-bottom: 30px; letter-spacing: 1px; }
+
+        /* Chart Styling */
+        .chart-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            height: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* History Table Styling */
+        h2 { margin-top: 40px; font-size: 1.2rem; opacity: 0.9; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden; /* Rounded corners for table */
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFD700; /* Gold headers */
+            text-align: left;
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Status Colors */
+        .status-normal { color: #4ade80; font-weight: bold; }
+        .status-stress { color: #fbbf24; font-weight: bold; }
+        .status-anxiety { color: #fb923c; font-weight: bold; }
+        .status-depression { color: #f87171; font-weight: bold; }
+
+        /* Action Buttons */
+        .nav-actions {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 25px;
+            background: #FFD700;
+            color: #4b0082;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mental Health Dashboard</h1>
+
+        <div class="chart-box">
+            <canvas id="chart"></canvas>
+        </div>
+
+        <h2>Insights / History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>
+                        {% if row[1] == "Normal" %}
+                            <span class="status-normal">Normal</span>
+                        {% elif row[1] == "Stress" %}
+                            <span class="status-stress">Stress</span>
+                        {% elif row[1] == "Anxiety" %}
+                            <span class="status-anxiety">Anxiety</span>
+                        {% else %}
+                            <span class="status-depression">Depression</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="nav-actions">
+            <a href="/assessment" class="btn">New Assessment</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        const labels = {{ dates|tojson }};
+        const data = {{ scores|tojson }};
+        
+        const ctx = document.getElementById('chart').getContext('2d');
+        
+        // Customizing Chart.js for Dark/Purple Theme
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Mental Health Trend',
+                    data: data,
+                    borderColor: '#FFD700',      // Gold Line
+                    backgroundColor: 'rgba(255, 215, 0, 0.2)', // Light Gold Fill
+                    pointBackgroundColor: '#FFD700',
+                    pointBorderColor: '#ffffff',
+                    pointRadius: 6,
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: 'white', font: { family: 'Arial' } } }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: 'rgba(255,255,255,0.7)' },
+                        grid: { display: false }
+                    },
+                    y: {
+                        min: 1,
+                        max: 4,
+                        ticks: {
+                            color: 'rgba(255,255,255,0.7)',
+                            callback: function(value) {
+                                const map = { 1: 'Normal', 2: 'Stress', 3: 'Anxiety', 4: 'Depression' };
+                                return map[value];
+                            }
+                        },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

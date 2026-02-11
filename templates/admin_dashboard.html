@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mental Health AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d004d 100%);
+            margin: 0;
+            color: white;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 { font-size: 2rem; letter-spacing: 2px; }
+
+        /* Summary Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h4 { margin: 0; opacity: 0.7; font-size: 0.9rem; }
+        .stat-card p { font-size: 1.8rem; font-weight: bold; margin: 10px 0 0; color: #FFD700; }
+
+        /* Glass Sections */
+        .glass-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 { font-size: 1.2rem; border-left: 4px solid #FFD700; padding-left: 15px; margin-bottom: 20px; }
+
+        /* User List Pills */
+        .user-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .user-pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Admin Table Styling */
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: #FFD700;
+            text-align: left;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* Keeps long journals tidy */
+        }
+
+        tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* Add/Replace these in your <style> section */
+            .status-green { color: #4ade80; font-weight: bold; }   /* Normal */
+            .status-orange { color: #fb923c; font-weight: bold; }  /* Stress & Anxiety */
+            .status-red { color: #f87171; font-weight: bold; }     /* Depression */
+
+        /* Logout Link */
+        .logout-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <header>
+            <h1>Admin Control Center</h1>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Users</h4>
+                <p>{{ users|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h4>Total Assessments</h4>
+                <p>{{ records|length }}</p>
+            </div>
+        </div>
+
+        <div class="glass-section">
+            <h2>Registered Users</h2>
+            <ul class="user-list">
+                {% for u in users %}
+                <li class="user-pill">{{ u[0] }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="glass-section">
+            <h2>Global Assessment History</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Journal Entry</th>
+                            <th>AI Result</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in records %}
+                        <tr>
+                            <td style="font-weight: bold;">{{ r[0] }}</td>
+                            <td title="{{ r[1] }}">{{ r[1] }}</td>
+                            <td>
+                                {% if r[2] == "Normal" %}
+                                    <span class="status-green">Normal</span>
+                                {% elif r[2] == "Stress" %}
+                                    <span class="status-orange">Stress</span>
+                                {% elif r[2] == "Anxiety" %}
+                                    <span class="status-orange">Anxiety</span>
+                                {% elif r[2] == "Depression" %}
+                                    <span class="status-red">Depression</span>
+                                {% else %}
+                                    <span>{{ r[2] }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ r[3] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/admin/logout" class="logout-btn">Terminate Session (Logout)</a>
+        </div>
+    </div>
+
+</body>
+</html>

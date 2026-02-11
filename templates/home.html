@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            /* A gradient makes the glass effect "pop" more */
+            background: linear-gradient(135deg, #4b0082 0%, #800080 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .glass-card {
+            /* Transparency and Blur */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); /* Safari support */
+            
+            /* Border and Shadow */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 { margin-bottom: 10px; font-size: 2rem; }
+        h3 { margin-bottom: 30px; font-weight: 300; opacity: 0.9; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #FFD700; /* Gold */
+            color: #4b0082; /* Purple text on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <h1>GWAK GWAK</h1>
+        <h3><b>Mental Health Monitoring System </b>- Track stress, anxiety, and depression using Artificial Intelligence</h3>
+        
+        <div class="button-container">
+            <a class="btn" href="/login">Login</a>
+            <a class="btn" href="/register">Register</a>
+        </div>
+    </div>
+
+</body>
+</html>
